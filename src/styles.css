@@ -1,0 +1,146 @@
+/* =============================================================================
+   styles.css — עיצוב המערכת
+============================================================================= */
+:root{
+  --ink:#1f3a5f;
+  --ink-dark:#152a45;
+  --wine:#5a2418;
+  --gold:#a8854a;
+  --gold-light:#c9a86a;
+  --paper:#f1e9d9;
+  --paper-soft:#f7f1e5;
+  --line:#d8cdb8;
+  --shadow:rgba(40,20,10,.18);
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI','Arial Hebrew',Arial,sans-serif;
+  background:
+    radial-gradient(circle at 12% 4%, #efe6d2 0%, transparent 42%),
+    radial-gradient(circle at 92% 96%, #e8dcc4 0%, transparent 46%),
+    var(--paper);
+  color:var(--wine);
+  min-height:100vh;
+}
+
+/* ---- כותרת עליונה ---- */
+.topbar{
+  text-align:center;padding:30px 20px 22px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(255,255,255,.5), transparent);
+}
+.topbar h1{
+  font-family:'David Libre','Frank Ruhl Libre',serif;
+  font-weight:700;font-size:30px;color:var(--ink);letter-spacing:-.3px;
+}
+.topbar p{font-size:14px;color:var(--gold);margin-top:5px}
+.topbar .rule{width:64px;height:2px;background:var(--gold);margin:13px auto 0;position:relative}
+.topbar .rule::before,.topbar .rule::after{
+  content:"";position:absolute;top:50%;width:5px;height:5px;background:var(--gold);
+  border-radius:50%;transform:translateY(-50%)
+}
+.topbar .rule::before{right:-12px}.topbar .rule::after{left:-12px}
+
+/* ---- מעבר בין תצוגות ---- */
+.view{display:none}
+.view.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---- גלריה ---- */
+.gallery-wrap{max-width:1200px;margin:0 auto;padding:32px 20px 60px}
+.search-box{
+  max-width:520px;margin:0 auto 36px;position:relative;
+}
+.search-box input{
+  width:100%;padding:15px 52px 15px 18px;border:1.5px solid var(--line);
+  border-radius:12px;font-size:17px;font-family:inherit;background:var(--white);
+  color:var(--ink);box-shadow:0 4px 18px var(--shadow);transition:.2s;direction:rtl;
+}
+.search-box input:focus{outline:none;border-color:var(--gold)}
+.search-box .icon{
+  position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  font-size:19px;color:var(--gold);pointer-events:none;
+}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px;
+}
+.card{
+  cursor:pointer;background:var(--white);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;box-shadow:0 4px 16px var(--shadow);transition:transform .25s,box-shadow .25s;
+  font-family:inherit;text-align:center;padding:0;
+  animation:fade .5s ease both;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 34px var(--shadow)}
+.card-img-wrap{aspect-ratio:3508/4961;overflow:hidden;background:var(--paper-soft);display:grid;place-items:center}
+.card-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.card-title{
+  font-family:'David Libre','Frank Ruhl Libre',serif;font-size:14.5px;color:var(--ink);
+  font-weight:700;padding:12px 10px;border-top:1px solid var(--line);line-height:1.4;
+}
+.no-results{text-align:center;color:#a89c88;font-size:16px;padding:50px 0;display:none}
+
+/* ---- עורך ---- */
+.editor-wrap{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+.editor-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:14px}
+.editor-top h2{font-family:'David Libre','Frank Ruhl Libre',serif;font-size:20px;color:var(--ink)}
+.editor-grid{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+@media(max-width:860px){.editor-grid{grid-template-columns:1fr}}
+
+.preview-box{background:var(--white);border-radius:10px;padding:16px;box-shadow:0 8px 30px var(--shadow);display:grid;place-items:center;position:relative}
+.preview-box canvas{max-width:100%;height:auto;box-shadow:0 2px 14px rgba(0,0,0,.14);border-radius:2px}
+.img-error{
+  display:none;position:absolute;inset:16px;background:var(--paper-soft);border:2px dashed var(--gold);
+  border-radius:8px;padding:30px;text-align:center;color:var(--wine);font-size:15px;line-height:1.7;
+  align-content:center;
+}
+
+.controls{background:var(--white);border-radius:10px;padding:24px;box-shadow:0 8px 30px var(--shadow);position:sticky;top:18px}
+.controls h3{font-family:'David Libre','Frank Ruhl Libre',serif;font-size:20px;color:var(--ink);margin-bottom:5px}
+.controls .sub{font-size:12px;color:#a89c88;margin-bottom:16px;line-height:1.5}
+
+.field-group{border:1px solid var(--line);border-radius:9px;padding:14px;margin-bottom:13px;background:var(--paper-soft)}
+.field-group-title{font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:10px}
+label{display:block;font-size:12px;color:#8a7e6c;margin:0 0 5px;font-weight:500}
+input[type=text]{
+  width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;
+  font-family:'David Libre','Frank Ruhl Libre',serif;font-size:17px;background:var(--white);
+  color:var(--ink);direction:rtl;transition:.2s;
+}
+input[type=text]:focus{outline:none;border-color:var(--gold)}
+.part-row{margin-bottom:9px}
+.part-row:last-child{margin-bottom:0}
+
+details{margin-top:6px;border-top:1px solid var(--line);padding-top:4px}
+summary{font-size:13px;color:var(--gold);cursor:pointer;font-weight:600;padding:9px 0;user-select:none}
+.calib-block{border:1px dashed var(--line);border-radius:7px;padding:10px;margin:8px 0;background:var(--paper-soft)}
+.calib-label{font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.calib-row{display:flex;align-items:center;gap:8px;margin:5px 0}
+.calib-row label{margin:0;flex:0 0 46px;font-size:11px}
+.calib-row input[type=range]{flex:1;accent-color:var(--gold)}
+.calib-row .cv{flex:0 0 32px;font-size:11px;color:var(--gold);font-weight:700;text-align:left}
+
+.btn{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:15px;padding:13px 22px;border-radius:8px;transition:.2s}
+.btn-primary{background:var(--ink);color:var(--white);width:100%;margin-top:18px}
+.btn-primary:hover{background:var(--ink-dark);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--gold);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--gold);background:var(--paper-soft)}
+.small-btn{width:100%;margin-top:10px;font-size:13px;padding:9px}
+.hint{font-size:11px;color:#a89c88;margin-top:11px;line-height:1.6;text-align:center}
+
+/* ---- בורר פונט ומחוון גודל בתוך שדה ---- */
+.font-row, .size-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.font-row label, .size-row label{margin:0;flex:0 0 42px;font-size:11px}
+.font-row select{flex:1;padding:7px 9px;border:1.5px solid var(--line);border-radius:5px;
+  background:var(--white);font-family:inherit;font-size:13px;color:var(--ink)}
+.size-row input[type=range]{flex:1;accent-color:var(--gold)}
+.size-row .sz-val{flex:0 0 32px;font-size:11px;color:var(--gold);font-weight:700;text-align:left}
+
+/* ---- אזור מחוונים מתקפל בכל שדה ---- */
+.field-sliders{margin-top:8px;border-top:1px dashed var(--line);padding-top:4px}
+.field-sliders summary{font-size:12px;color:var(--gold);cursor:pointer;font-weight:600;padding:6px 0}
+.slider-row{display:flex;align-items:center;gap:8px;margin:5px 0}
+.slider-row label{margin:0;flex:0 0 42px;font-size:11px}
+.slider-row input[type=range]{flex:1;accent-color:var(--gold)}
+.slider-row .sv{flex:0 0 34px;font-size:11px;color:var(--gold);font-weight:700;text-align:left}
